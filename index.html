@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wordie — B2, C1 & C2 English Garden</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap');
+:root{--ink:#34334a;--muted:#85839a;--pink:#ffdce8;--lav:#e8e1ff;--mint:#d9f5e8;--yellow:#fff0bd;--paper:#fffdfb;--purple:#8d78d8}
+*{box-sizing:border-box}body{margin:0;background:#faf7ff;color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.65}body:before{width:330px;height:330px;background:#fce1ed;top:-120px;left:-100px}body:after{width:380px;height:380px;background:#e5e0ff;right:-150px;bottom:-160px}
+.wrap{max-width:1050px;margin:auto;padding:28px 22px 55px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
+.logo{font:900 27px Nunito;color:#6f5ab6;letter-spacing:-1px}.logo span{color:#f18eae}
+.pill{background:white;border:1px solid #eee8f6;padding:10px 15px;border-radius:99px;color:#77718d;font-size:13px;font-weight:700;box-shadow:0 5px 18px #71609a0d}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center;margin-bottom:28px}
+.eyebrow{color:#9b83d4;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font:900 clamp(34px,5vw,55px)/1.05 Nunito;margin:12px 0;color:#39364f;letter-spacing:-1.8px}h1 em{font-style:normal;color:#e98eae}
+.hero p{color:#817e95;line-height:1.7;max-width:540px}
+.hero-art{height:185px;display:grid;place-items:center;position:relative}.book{font-size:94px;filter:drop-shadow(0 14px 10px #8b79b522);transform:rotate(-8deg)}
+.spark{position:absolute;font-size:25px}.s1{top:14px;left:22%}.s2{right:16%;top:26px}.s3{right:23%;bottom:10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 17px}
+.search{flex:1;min-width:190px;border:1px solid #eee8f6;background:#fff;border-radius:14px;padding:13px 15px;font:inherit;outline:none;color:var(--ink)}.search:focus{border-color:#b7a6ee;box-shadow:0 0 0 3px #eae4ff}
+select{border:1px solid #eee8f6;background:white;border-radius:14px;padding:13px;color:#77718d;font:600 13px 'DM Sans'}
+.progress{height:8px;background:#eeeaf5;border-radius:20px;overflow:hidden;margin:8px 0 23px}.bar{height:100%;width:0;background:linear-gradient(90deg,#b5a5f2,#f2a8c1);border-radius:20px;transition:.3s}
+.deck{display:grid;grid-template-columns:1fr 270px;gap:20px;align-items:stretch}
+.card-area{perspective:1200px;min-height:340px;cursor:pointer;outline:none}
+.flashcard{height:100%;min-height:340px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:27px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 16px 45px #63558c12;border:1px solid #ffffffb5}
+.front{background:linear-gradient(145deg,#fff,#fff7fa)}.back{background:linear-gradient(145deg,#f5f1ff,#fff);transform:rotateY(180deg)}
+.word-tag{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#ad9bcf;text-transform:uppercase;margin-bottom:18px}
+.word{font:900 clamp(32px,5vw,48px) Nunito;color:#51456e;margin:0 0 9px}
+.pron{color:#a09aae;font-size:14px;margin-bottom:18px}
+.hint{font-size:13px;color:#aaa4b6;margin-top:24px}
+.meaning{font:800 25px Nunito;color:#6655a2;margin-bottom:12px}.example{background:#ffffffb8;border-radius:16px;padding:14px 17px;color:#716b82;line-height:1.6;font-size:14px;max-width:430px}.example b{color:#8a72ce}
+.side{background:#fff;border:1px solid #f0ebf6;border-radius:24px;padding:21px;box-shadow:0 12px 35px #63558c0a}
+.side h3{font:900 18px Nunito;margin:0 0 15px}.stat{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f3eff7;color:#858096;font-size:13px}.stat strong{color:#5d5475}
+.mascot{font-size:45px;text-align:center;margin:14px 0 4px}.side-note{text-align:center;color:#9992aa;font-size:12px;line-height:1.5}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:19px 0 8px}
+button{border:0;border-radius:14px;padding:13px 18px;font:800 13px 'DM Sans';cursor:pointer;transition:.18s}
+button:hover{transform:translateY(-2px);filter:brightness(.99)}
+.btn-soft{background:#eee9ff;color:#7564b2}.btn-main{background:#8875d1;color:white;box-shadow:0 7px 17px #8875d133}.btn-pink{background:#ffe6ee;color:#c76e90}
+.nav{display:flex;justify-content:center;gap:9px;margin-top:11px}.nav button{background:white;border:1px solid #eee8f6;color:#77718d;padding:10px 15px}
+.counter{text-align:center;color:#aaa3b5;font-size:12px;margin-top:12px}
+.empty{padding:45px;text-align:center;color:#8b849d;background:white;border-radius:22px}
+footer{text-align:center;color:#aaa3b5;font-size:12px;margin-top:35px}
+@media(max-width:740px){.hero{grid-template-columns:1fr}.hero-art{height:110px}.book{font-size:70px}.deck{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side h3{grid-column:1/-1}.mascot{grid-row:2}.side-note{grid-column:1/-1}.card-area,.flashcard{min-height:310px}}
+
+.results-screen{display:none;position:relative;overflow:hidden;margin:22px 0 0;padding:34px 26px 28px;border:1px solid #f0e5fb;border-radius:30px;background:linear-gradient(145deg,#fff8fc 0%,#f7f3ff 55%,#f0fbf7 100%);box-shadow:0 18px 50px #74628d18;text-align:center}
+.results-screen.show{display:block;animation:popIn .55s ease both}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.butterfly{position:absolute;font-size:34px;opacity:.8;animation:floaty 4s ease-in-out infinite}
+.butterfly.one{top:18px;left:7%;transform:rotate(-18deg)}.butterfly.two{top:32px;right:8%;font-size:27px;animation-delay:1s}.butterfly.three{bottom:18px;left:13%;font-size:24px;animation-delay:1.7s}.butterfly.four{bottom:24px;right:12%;animation-delay:.6s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.results-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#a18acb}
+.results-screen h2{font:900 clamp(27px,4vw,39px) Nunito;color:#574b78;margin:9px 0}
+.results-sub{color:#89819d;margin:0 auto 18px;max-width:480px;line-height:1.6}
+.score-bubble{width:112px;height:112px;margin:16px auto;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#ffe1ed,#e8e1ff);border:7px solid #fff;box-shadow:0 8px 24px #9a82bd22;color:#65538f;font:900 29px Nunito}
+.score-bubble small{display:block;font:700 10px 'DM Sans';color:#8f83a8;margin-top:-25px}
+.score-table{width:min(560px,100%);margin:20px auto;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px;background:#ffffffd9;box-shadow:0 5px 20px #8e7bb010;font-size:13px}
+.score-table th,.score-table td{padding:12px 14px;border-bottom:1px solid #f0ebf6;text-align:center}
+.score-table th{color:#85769f;background:#f7f2ff;font-size:11px;letter-spacing:.5px}
+.score-table td:first-child{text-align:left;font-weight:800;color:#625779}.score-table tr:last-child td{border-bottom:0;font-weight:900}
+.results-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">wordie<span>✿</span></div><div class="pill">☁️ little steps, big words</div></header>
+<section class="hero">
+ <div><div class="eyebrow">✦ your cozy english corner</div><h1>Grow your<br><em>English</em> vocabulary.</h1><p>B2, C1 ve C2 seviyesindeki kelimeleri küçük kartlarla keşfet. Kartın üzerine dokun, anlamını öğren ve her gün biraz daha ilerle! 🌷</p></div>
+ <div class="hero-art"><span class="spark s1">✦</span><span class="spark s2">♡</span><span class="spark s3">✧</span><div class="book">📚</div></div>
+</section>
+<div class="toolbar">
+ <input id="search" class="search" placeholder="🔎 Kelime veya anlam ara...">
+ <select id="level"><option value="all">Tüm seviyeler</option><option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option></select>
+ <select id="category"><option value="all">Tüm kategoriler</option><option value="academic">Akademik</option><option value="daily">Günlük hayat</option><option value="feelings">Duygular & fikirler</option><option value="work">İş & toplum</option></select>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="deck">
+ <div>
+  <div class="card-area" id="cardArea" tabindex="0" role="button" aria-label="Kartı çevir">
+   <div class="flashcard" id="flashcard">
+    <div class="face front"><div class="word-tag">✿ word of the day</div><div class="word" id="word">—</div><div class="pron" id="pron">/ pronunciation /</div><div class="pill" id="kind">B2 VOCABULARY</div><div class="hint">Kartı çevirmek için dokun ♡</div></div>
+    <div class="face back"><div class="word-tag">✧ meaning & example</div><div class="meaning" id="meaning">—</div><div class="example" id="example">—</div><div class="hint">Harika gidiyorsun! 🌼</div></div>
+   </div>
+  </div>
+  <div class="actions"><button class="btn-soft" id="known">✓ Bunu biliyorum</button><button class="btn-pink" id="again">↻ Tekrar et</button><button class="btn-main" id="flip">Kartı çevir ✨</button></div>
+  <div class="nav"><button id="prev">← Önceki</button><button id="next">Sonraki →</button></div>
+  <div class="counter" id="counter">1 / 20</div>
+ </div>
+ <aside class="side"><h3>🌸 Mini ilerleme</h3><div class="stat"><span>Toplam kelime</span><strong id="total">20</strong></div><div class="stat"><span>Öğrendiklerim</span><strong id="learned">0</strong></div><div class="stat"><span>Kalan kart</span><strong id="remaining">20</strong></div><div class="mascot">🐰</div><div class="side-note">Bir kelime daha, bir adım daha!<br>Sen yapabilirsin ✨</div></aside>
+</div>
+
+<section class="results-screen" id="resultsScreen" aria-live="polite">
+ <span class="butterfly one">🦋</span><span class="butterfly two">🦋</span>
+ <span class="butterfly three">✨</span><span class="butterfly four">🌷</span>
+ <div class="results-kicker">✦ wordie garden · learning complete ✦</div>
+ <h2>Harikasın, kelebek gibi uçtun! 🦋</h2>
+ <p class="results-sub">Bu turdaki bütün kelimeleri tamamladın. İşte mini başarı tablon! Kendinle gurur duy. 💗</p>
+ <div class="score-bubble"><span id="scorePercent">0%</span><small>BAŞARI</small></div>
+ <table class="score-table">
+  <thead><tr><th>SEVİYE</th><th>✓ BİLİYORUM</th><th>↻ TEKRAR</th><th>TOPLAM</th></tr></thead>
+  <tbody id="scoreRows"></tbody>
+ </table>
+ <p class="results-sub" id="scoreMessage"></p>
+ <div class="results-actions">
+  <button class="btn-pink" id="retryMissed">↻ Tekrar etmem gerekenler</button>
+  <button class="btn-main" id="restartAll">🦋 Baştan başla</button>
+ </div>
+</section>
+
+<footer>made with ♡ for your B2 English journey · wordie butterfly garden 🦋</footer>
+</div>
+<script>
+const words=[
+{level:'B2',w:"Achieve",p:"/əˈtʃiːv/",m:"Başarmak, elde etmek",e:"She worked hard to <b>achieve</b> her goals.",c:"daily",k:"verb"},
+{level:'B2',w:"Approach",p:"/əˈprəʊtʃ/",m:"Yaklaşım; yaklaşmak",e:"We need a different <b>approach</b> to this problem.",c:"academic",k:"noun / verb"},
+{level:'B2',w:"Beneficial",p:"/ˌbenɪˈfɪʃəl/",m:"Faydalı, yararlı",e:"Regular exercise is <b>beneficial</b> for your health.",c:"daily",k:"adjective"},
+{level:'B2',w:"Challenge",p:"/ˈtʃælɪndʒ/",m:"Zorluk; meydan okumak",e:"Learning a new language can be a <b>challenge</b>.",c:"daily",k:"noun / verb"},
+{level:'B2',w:"Consequence",p:"/ˈkɒnsɪkwəns/",m:"Sonuç, netice",e:"Every decision has a <b>consequence</b>.",c:"academic",k:"noun"},
+{level:'B2',w:"Consider",p:"/kənˈsɪdə/",m:"Dikkate almak, düşünmek",e:"Please <b>consider</b> all the options before deciding.",c:"academic",k:"verb"},
+{level:'B2',w:"Determine",p:"/dɪˈtɜːmɪn/",m:"Belirlemek, karar vermek",e:"The test will <b>determine</b> your English level.",c:"academic",k:"verb"},
+{level:'B2',w:"Efficient",p:"/ɪˈfɪʃənt/",m:"Verimli, etkili",e:"This is a more <b>efficient</b> way to study.",c:"work",k:"adjective"},
+{level:'B2',w:"Emphasise",p:"/ˈemfəsaɪz/",m:"Vurgulamak",e:"The teacher <b>emphasised</b> the importance of practice.",c:"academic",k:"verb"},
+{level:'B2',w:"Establish",p:"/ɪˈstæblɪʃ/",m:"Kurmak, oluşturmak",e:"They want to <b>establish</b> a new business.",c:"work",k:"verb"},
+{level:'B2',w:"Evidence",p:"/ˈevɪdəns/",m:"Kanıt, delil",e:"There is clear <b>evidence</b> that the plan works.",c:"academic",k:"noun"},
+{level:'B2',w:"Expand",p:"/ɪkˈspænd/",m:"Genişletmek, büyümek",e:"The company plans to <b>expand</b> next year.",c:"work",k:"verb"},
+{level:'B2',w:"Hesitate",p:"/ˈhezɪteɪt/",m:"Tereddüt etmek, çekinmek",e:"Don't <b>hesitate</b> to ask for help.",c:"feelings",k:"verb"},
+{level:'B2',w:"Issue",p:"/ˈɪʃuː/",m:"Konu, mesele, sorun",e:"We discussed an important social <b>issue</b>.",c:"academic",k:"noun"},
+{level:'B2',w:"Maintain",p:"/meɪnˈteɪn/",m:"Sürdürmek, korumak",e:"It's important to <b>maintain</b> a healthy balance.",c:"daily",k:"verb"},
+{level:'B2',w:"Nevertheless",p:"/ˌnevəðəˈles/",m:"Buna rağmen, yine de",e:"It was difficult; <b>nevertheless</b>, we continued.",c:"academic",k:"adverb"},
+{level:'B2',w:"Overwhelmed",p:"/ˌəʊvəˈwelmd/",m:"Bunalmış, aşırı yük altında",e:"I felt <b>overwhelmed</b> by all the work.",c:"feelings",k:"adjective"},
+{level:'B2',w:"Reliable",p:"/rɪˈlaɪəbl/",m:"Güvenilir",e:"She is a very <b>reliable</b> friend.",c:"feelings",k:"adjective"},
+{level:'B2',w:"Significant",p:"/sɪɡˈnɪfɪkənt/",m:"Önemli, kayda değer",e:"There has been a <b>significant</b> improvement.",c:"academic",k:"adjective"},
+{level:'B2',w:"Willing",p:"/ˈwɪlɪŋ/",m:"İstekli, gönüllü",e:"He is <b>willing</b> to learn from his mistakes.",c:"feelings",k:"adjective"},
+{level:'C1',w:"Alleviate",p:"/əˈliːvieɪt/",m:"Hafifletmek, azaltmak",e:"The new policy may <b>alleviate</b> the pressure on families.",c:"academic",k:"verb"},
+{level:'C1',w:"Ambiguous",p:"/æmˈbɪɡjuəs/",m:"Belirsiz, birden fazla anlama gelen",e:"His answer was deliberately <b>ambiguous</b>.",c:"academic",k:"adjective"},
+{level:'C1',w:"Compelling",p:"/kəmˈpelɪŋ/",m:"İkna edici, güçlü",e:"She presented a <b>compelling</b> argument.",c:"academic",k:"adjective"},
+{level:'C1',w:"Convey",p:"/kənˈveɪ/",m:"İfade etmek, aktarmak",e:"Words cannot fully <b>convey</b> how grateful I am.",c:"feelings",k:"verb"},
+{level:'C1',w:"Discrepancy",p:"/dɪˈskrepənsi/",m:"Tutarsızlık, uyuşmazlık",e:"We noticed a <b>discrepancy</b> between the two reports.",c:"academic",k:"noun"},
+{level:'C1',w:"Feasible",p:"/ˈfiːzəbl/",m:"Uygulanabilir, yapılabilir",e:"Is it <b>feasible</b> to finish the project by Friday?",c:"work",k:"adjective"},
+{level:'C1',w:"Inevitable",p:"/ɪnˈevɪtəbl/",m:"Kaçınılmaz",e:"Some changes are <b>inevitable</b>.",c:"daily",k:"adjective"},
+{level:'C1',w:"Notion",p:"/ˈnəʊʃn/",m:"Kavram, düşünce",e:"I disagree with the <b>notion</b> that success comes easily.",c:"academic",k:"noun"},
+{level:'C1',w:"Substantial",p:"/səbˈstænʃəl/",m:"Önemli ölçüde, kayda değer",e:"The project requires a <b>substantial</b> investment.",c:"work",k:"adjective"},
+{level:'C1',w:"Undermine",p:"/ˌʌndəˈmaɪn/",m:"Zayıflatmak, zarar vermek",e:"Constant criticism can <b>undermine</b> confidence.",c:"feelings",k:"verb"},
+{level:'C2',w:"Aberration",p:"/ˌæbəˈreɪʃn/",m:"Sapma, olağandışı durum",e:"The error was an unusual <b>aberration</b>.",c:"academic",k:"noun"},
+{level:'C2',w:"Acrimonious",p:"/ˌækrɪˈməʊniəs/",m:"Acı ve sert (tartışma/üslup)",e:"The meeting ended in an <b>acrimonious</b> exchange.",c:"feelings",k:"adjective"},
+{level:'C2',w:"Assiduous",p:"/əˈsɪdjuəs/",m:"Çok çalışkan, titiz ve gayretli",e:"Her <b>assiduous</b> research impressed the committee.",c:"work",k:"adjective"},
+{level:'C2',w:"Belligerent",p:"/bəˈlɪdʒərənt/",m:"Saldırgan, kavgacı",e:"His <b>belligerent</b> attitude made cooperation difficult.",c:"feelings",k:"adjective"},
+{level:'C2',w:"Disseminate",p:"/dɪˈsemɪneɪt/",m:"Yaymak, geniş kitlelere ulaştırmak",e:"The organisation aims to <b>disseminate</b> reliable information.",c:"academic",k:"verb"},
+{level:'C2',w:"Equivocal",p:"/ɪˈkwɪvəkl/",m:"Muğlak, yoruma açık",e:"The evidence remains <b>equivocal</b>.",c:"academic",k:"adjective"},
+{level:'C2',w:"Exacerbate",p:"/ɪɡˈzæsəbeɪt/",m:"Daha kötü hâle getirmek",e:"Delays could <b>exacerbate</b> the situation.",c:"academic",k:"verb"},
+{level:'C2',w:"Fastidious",p:"/fæˈstɪdiəs/",m:"Aşırı titiz, seçici",e:"He is <b>fastidious</b> about keeping his notes organised.",c:"daily",k:"adjective"},
+{level:'C2',w:"Impeccable",p:"/ɪmˈpekəbl/",m:"Kusursuz, hatasız",e:"Her presentation was <b>impeccable</b>.",c:"work",k:"adjective"},
+{level:'C2',w:"Ubiquitous",p:"/juːˈbɪkwɪtəs/",m:"Her yerde bulunan, çok yaygın",e:"Smartphones have become <b>ubiquitous</b>.",c:"daily",k:"adjective"}
+];
+let index=0, statusByWord=new Map(), filtered=[...words], completed=false;
+const $=id=>document.getElementById(id);
+function updateStats(){
+ const known=filtered.filter(x=>statusByWord.get(x.w)==='known').length;
+ const done=filtered.filter(x=>statusByWord.has(x.w)).length;
+ $('total').textContent=filtered.length;
+ $('learned').textContent=known;
+ $('remaining').textContent=Math.max(0,filtered.length-done);
+ $('bar').style.width=(filtered.length?done/filtered.length*100:0)+'%';
+}
+function render(){
+ if(!filtered.length){
+  $('cardArea').innerHTML='<div class="empty">🦋 Bu aramada kelime bulunamadı.<br>Başka bir kelime dene!</div>';
+  $('counter').textContent='0 / 0';updateStats();return;
+ }
+ $('cardArea').innerHTML=`<div class="flashcard" id="flashcard">
+  <div class="face front"><div class="word-tag">✿ word of the day</div><div class="word" id="word">—</div><div class="pron" id="pron">/ pronunciation /</div><div class="pill" id="kind">B2 VOCABULARY</div><div class="hint">Kartı çevirmek için dokun ♡</div></div>
+  <div class="face back"><div class="word-tag">✧ meaning & example</div><div class="meaning" id="meaning">—</div><div class="example" id="example">—</div><div class="hint">Harika gidiyorsun! 🌼</div></div>
+ </div>`;
+ let x=filtered[index];
+ $('word').textContent=x.w;$('pron').textContent=x.p;$('meaning').textContent=x.m;
+ $('example').innerHTML=x.e;$('kind').textContent=x.level+' · '+x.k.toUpperCase();
+ $('counter').textContent=`${index+1} / ${filtered.length}`;
+ $('cardArea').setAttribute('aria-label','Kartı çevir');
+ $('cardArea').onclick=flip;
+ updateStats();
+}
+function flip(){const card=$('flashcard');if(card)card.classList.toggle('flipped')}
+function move(n){if(!filtered.length)return;index=(index+n+filtered.length)%filtered.length;render()}
+function showResults(){
+ completed=true;
+ const levels=['B2','C1','C2'];
+ let known=filtered.filter(x=>statusByWord.get(x.w)==='known').length;
+ let missed=filtered.length-known;
+ let percent=filtered.length?Math.round(known/filtered.length*100):0;
+ $('scorePercent').textContent=percent+'%';
+ $('scoreRows').innerHTML=levels.map(level=>{
+  const group=filtered.filter(x=>x.level===level);
+  const good=group.filter(x=>statusByWord.get(x.w)==='known').length;
+  return `<tr><td>${level}</td><td>${good}</td><td>${group.length-good}</td><td>${group.length}</td></tr>`;
+ }).join('')+`<tr><td>TOPLAM</td><td>${known}</td><td>${missed}</td><td>${filtered.length}</td></tr>`;
+ $('scoreMessage').textContent=missed===0?'Muhteşem! Bu turdaki bütün kelimeleri bildin. 🥇':'Çok güzel ilerledin! Tekrar sütunundaki kelimelerle biraz daha pratik yapabilirsin. 🌸';
+ $('resultsScreen').classList.add('show');
+ $('resultsScreen').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function recordAnswer(result){
+ if(!filtered.length)return;
+ statusByWord.set(filtered[index].w,result);
+ const allDone=filtered.every(x=>statusByWord.has(x.w));
+ if(allDone){updateStats();showResults();return;}
+ move(1);
+}
+function filter(){
+ let q=$('search').value.toLocaleLowerCase('tr'),c=$('category').value,l=$('level').value;
+ filtered=words.filter(x=>(l==='all'||x.level===l)&&(c==='all'||x.c===c)&&[x.w,x.m,x.e.replace(/<[^>]*>/g,'')].join(' ').toLocaleLowerCase('tr').includes(q));
+ index=0;completed=false;$('resultsScreen').classList.remove('show');render();
+}
+$('flip').onclick=flip;$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+$('known').onclick=()=>recordAnswer('known');
+$('again').onclick=()=>recordAnswer('again');
+$('search').addEventListener('input',filter);
+$('category').addEventListener('change',filter);$('level').addEventListener('change',filter);
+$('retryMissed').onclick=()=>{
+ const missed=filtered.filter(x=>statusByWord.get(x.w)!=='known');
+ if(!missed.length){$('scoreMessage').textContent='Tekrar edilecek kelime kalmadı. Harikasın! 💗';return;}
+ filtered=missed;filtered.forEach(x=>statusByWord.delete(x.w));
+ index=0;$('resultsScreen').classList.remove('show');render();
+ document.querySelector('.deck').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('restartAll').onclick=()=>{
+ statusByWord.clear();
+ $('search').value='';$('category').value='all';$('level').value='all';
+ filtered=[...words];index=0;$('resultsScreen').classList.remove('show');render();
+ document.querySelector('.deck').scrollIntoView({behavior:'smooth',block:'start'});
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')move(1);
+ if(e.key==='ArrowLeft')move(-1);
+ if(e.key===' '&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.tagName!=='SELECT'){e.preventDefault();flip()}
+});
+render();
+</script>
+</body></html>
